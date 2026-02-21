@@ -63,6 +63,17 @@ class GuiPoint(Point):
         turtle.done()
 
 
+# --- MODIFICATION ADDED HERE ---
+def get_float_input(prompt):
+    """Prompts the user repeatedly until a valid number is entered."""
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Invalid input! Please enter a valid number.")
+# -------------------------------
+
+
 # Create rectangle object
 rectangle = GuiRectangle(Point(randint(0, 200), randint(0, 200)),
                          Point(randint(10, 200), randint(10, 200)))
@@ -74,9 +85,9 @@ print("Rectangle Coordinates: ",
       rectangle.point2.x, ",",
       rectangle.point2.y)
 
-# Get point and area from user
-user_point = GuiPoint(float(input("Guess x: ")), float(input("Guess y: ")))
-user_area = float(input("Guess rectangle area: "))
+# Get point and area from user USING THE NEW VALIDATION FUNCTION
+user_point = GuiPoint(get_float_input("Guess x: "), get_float_input("Guess y: "))
+user_area = get_float_input("Guess rectangle area: ")
 
 # Print out the game result
 print("Your point was inside rectangle: ", user_point.falls_in_rectangle(rectangle))
